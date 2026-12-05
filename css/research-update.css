@@ -13,7 +13,78 @@
 .studyList .researchPath{margin-top:18px}.studyList .researchPath h3{font-size:1.24rem}.studyList .pathPanel p{font-size:.89rem}
 .reviewVenue{border-top:1px solid var(--rule);padding:10px 0}.reviewVenue i{font:italic 1.17rem var(--serif)}
 .reviewVenue p{font-size:.81rem;color:#66534c}.reviewVenue a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-.portfolioPlate .plateFeature img[src$="booking-cutaway.svg"]{object-fit:contain;object-position:center;background:#fff}
+
 .courseCard img[src$="booking-cutaway.svg"]{object-fit:contain;background:#fff}
 
 .home #home-web h3{color:var(--ink)}
+
+/* Selected projects on the homepage */
+.home .portfolioPlate.researchPlate {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  gap: 12px;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: auto;
+  align-self: center;
+  justify-self: center;
+  background: transparent;
+}
+.home .researchPlate .researchPlateCard {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #d9cec7;
+  background: #fbf8f4;
+  text-decoration: none;
+}
+.researchPlateFeature { grid-column: 1 / -1; }
+.researchPlatePair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 3px;
+  aspect-ratio: 2.75;
+  background: #fbf8f4;
+}
+.researchPlateView,
+.researchPlateThumb { position: relative; overflow: hidden; background: #eae2d9; }
+.home .researchPlate .researchPlateView img,
+.home .researchPlate .researchPlateThumb img { display: block; object-fit: cover; }
+.home .researchPlate .researchPlateFace img { object-position: 53% center; }
+.home .researchPlate .researchPlateContext img { object-position: center; }
+.home .researchPlate .researchPlateView span {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  padding: 2px 6px;
+  border: 0;
+  background: #fbf8f4;
+  color: #48352f;
+  font-size: .67rem;
+}
+.researchPlateThumb { aspect-ratio: 1.62; }
+.home .researchPlate .researchPlateGame img { object-position: 55% 36%; }
+.home .researchPlate .researchPlatePen img { object-position: center 56%; }
+.researchPlateCaption {
+  flex: 1;
+  padding: 9px 10px 10px;
+  color: #342824;
+}
+.researchPlateCaption strong {
+  display: block;
+  font: 400 clamp(1.04rem, 1.4vw, 1.35rem)/1.16 var(--serif);
+}
+.researchPlateCaption small {
+  display: block;
+  margin-top: 3px;
+  color: #6e4a41;
+  font: 500 .75rem/1.35 Arial, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.home .researchPlateCard:hover,
+.home .researchPlateCard:focus-visible { border-color: var(--red); }
+@media (max-width: 560px) {
+  .home .portfolioPlate.researchPlate { grid-template-columns: minmax(0, 1fr); }
+  .researchPlateCaption { padding: 9px 11px 10px; }
+}
